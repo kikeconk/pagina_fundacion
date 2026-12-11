@@ -1,21 +1,30 @@
 from django.shortcuts import render
+from django.http import Http404
 from .models import Publicacion
 
-def pagina_inicio(request, idioma_cod='es'):
-    # Buscamos todas las publicaciones que coincidan con el código de idioma (es, en, fr, it)
-    publicaciones = Publicacion.objects.filter(idioma=idioma_cod).order_by('fecha_creacion')
-    
-    # Lista de idiomas disponibles para pintar las pestañas en el diseño
-    idiomas_disponibles = [
-        {'codigo': 'es', 'nombre': 'Español'},
-        {'codigo': 'en', 'nombre': 'English'},
-        {'codigo': 'fr', 'nombre': 'Français'},
-        {'codigo': 'it', 'nombre': 'Italiano'},
-    ]
-    
+IDIOMAS_DISPONIBLES = [
+    {"codigo": "es", "nombre": "Español"},
+    {"codigo": "en", "nombre": "English"},
+]
+
+CODIGOS_VALIDOS = {idioma["codigo"] for idioma in IDIOMAS_DISPONIBLES}
+
+
+def pagina_inicio(request, idioma_cod="es"):
+    # Aceptar exclusivamente español e inglés
+    if idioma_cod not in CODIGOS_VALIDOS:
+        raise Http404("Idioma no disponible")
+
+    publicaciones = (
+        Publicacion.objects
+        .filter(idioma=idioma_cod)
+        .order_by("fecha_creacion")
+    )
+
     contexto = {
-        'publicaciones': publicaciones,
-        'idioma_actual': idioma_cod,
-        'idiomas': idiomas_disponibles,
+        "publicaciones": publicaciones,
+        "idioma_actual": idioma_cod,
+        "idiomas": IDIOMAS_DISPONIBLES,
     }
-    return render(request, 'publicaciones/index.html', contexto)
+
+    return render(request, "publicaciones/index.html", contexto)

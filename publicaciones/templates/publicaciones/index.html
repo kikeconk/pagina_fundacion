@@ -13,7 +13,35 @@
         .card { border: none; box-shadow: 0 4px 6px rgba(0,0,0,0.05); margin-bottom: 30px; }
         .video-container { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%; }
         .video-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; border-radius: 8px; }
-    </style>
+    
+.btn-idioma {
+    color: #FFC857 !important;
+    border-color: #FFC857 !important;
+    background-color: transparent;
+}
+.btn-idioma:hover {
+    color: #4B1768 !important;
+    background-color: #FFC857 !important;
+}
+
+
+.btn-idioma-activo,
+.btn-idioma-inactivo {
+    color: #FFD54F !important;
+    border-color: #FFD54F !important;
+}
+.btn-idioma-activo {
+    background-color: #4B1768 !important;
+}
+.btn-idioma-inactivo {
+    background-color: transparent !important;
+}
+.btn-idioma-inactivo:hover {
+    color: #4B1768 !important;
+    background-color: #FFD54F !important;
+}
+
+</style>
 <style>html { scroll-behavior: smooth; }</style>
 <style>
 /* REDISENO VISUAL FUNDACION POCO A POCO */
@@ -174,6 +202,128 @@ footer {
 }
 </style>
 
+
+
+<!-- REDISENO VISUAL POCO A POCO -->
+<style>
+:root {
+    --poco-purple: #602072;
+    --poco-purple-dark: #43164f;
+    --poco-orange: #FFBD59;
+    --poco-light: #fbf7fc;
+}
+
+body {
+    color: #302536;
+}
+
+.navbar {
+    border-bottom: 4px solid var(--poco-orange) !important;
+}
+
+.navbar a,
+.navbar .nav-link {
+    color: var(--poco-purple) !important;
+    font-weight: 600;
+}
+
+.hero-section {
+    background: linear-gradient(135deg, #602072, #43164f) !important;
+    color: white !important;
+    border-bottom: 6px solid var(--poco-orange);
+}
+
+.btn-primary,
+button.btn-primary {
+    background: var(--poco-purple) !important;
+    border: 2px solid var(--poco-orange) !important;
+    color: white !important;
+    border-radius: 12px !important;
+    padding: 12px 22px !important;
+    font-weight: 700 !important;
+    transition: .2s ease;
+}
+
+.btn-primary:hover,
+button.btn-primary:hover {
+    background: var(--poco-orange) !important;
+    color: var(--poco-purple-dark) !important;
+    transform: translateY(-2px);
+}
+
+.btn-outline-primary {
+    color: var(--poco-purple) !important;
+    border: 2px solid var(--poco-purple) !important;
+    border-radius: 10px !important;
+    font-weight: 600 !important;
+}
+
+.btn-outline-primary:hover {
+    background: var(--poco-purple) !important;
+    color: white !important;
+}
+
+.card,
+section,
+article {
+    border-radius: 14px;
+}
+
+.card {
+    border: 1px solid rgba(96, 32, 114, .18);
+    box-shadow: 0 5px 18px rgba(60, 25, 70, .08);
+}
+
+h1, h2, h3 {
+    color: var(--poco-purple);
+}
+
+h2::after {
+    content: "";
+    display: block;
+    width: 65px;
+    height: 4px;
+    margin-top: 10px;
+    background: var(--poco-orange);
+    border-radius: 5px;
+}
+
+#convocatoria-editorial {
+    border-top: 5px solid var(--poco-orange) !important;
+    background-color: var(--poco-light);
+}
+
+#convocatoria-editorial a,
+form a {
+    color: var(--poco-purple) !important;
+    font-weight: 600;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+    border-color: var(--poco-purple) !important;
+    box-shadow: 0 0 0 .2rem rgba(96, 32, 114, .15) !important;
+}
+
+footer {
+    border-top: 4px solid var(--poco-orange);
+}
+
+@media (max-width: 768px) {
+    .hero-section {
+        padding: 35px 18px !important;
+    }
+
+    .btn,
+    button {
+        max-width: 100%;
+        white-space: normal;
+    }
+}
+</style>
+<!-- FIN REDISENO VISUAL POCO A POCO -->
+
 </head>
 <body>
 <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom sticky-top">
@@ -189,7 +339,16 @@ footer {
         {% if idioma_actual == 'en' %}Languages, cultures and ethnoeducation{% else %}Lenguas, culturas y etnoeducación{% endif %}
       </button>
       <ul class="dropdown-menu">
-        <li><a class="dropdown-item" href="#publicaciones">{% if idioma_actual == 'en' %}Children's stories{% else %}Cuentos infantiles{% endif %}</a></li>
+        <li>
+          <a class="dropdown-item" href="{% url 'lenguas' %}">
+            {% if idioma_actual == 'en' %}Murui language and stories{% else %}Lengua e historias Murui{% endif %}
+          </a>
+        </li>
+        <li>
+          <a class="dropdown-item" href="#publicaciones">
+            {% if idioma_actual == 'en' %}Children's stories{% else %}Cuentos infantiles{% endif %}
+          </a>
+        </li>
       </ul>
     </div>
 
@@ -228,7 +387,7 @@ footer {
   <div class="d-flex justify-content-center mt-2">
     {% for lang in idiomas %}
       {% if lang.codigo == 'es' or lang.codigo == 'en' %}
-        <a class="btn btn-sm {% if idioma_actual == lang.codigo %}btn-primary{% else %}btn-outline-secondary{% endif %} me-1"
+        <a class="btn btn-sm {% if idioma_actual == lang.codigo %}btn-idioma-activo{% else %}btn-idioma-inactivo{% endif %} me-1"
            href="{% if lang.codigo == 'es' %}/{% else %}/{{ lang.codigo }}/{% endif %}">
           {{ lang.nombre }}
         </a>

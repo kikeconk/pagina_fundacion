@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+
+<html lang="{{ idioma_actual }}">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Fundación Poco a Poco</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+<style>
+        body { background-color: #f8f9fa; color: #333; }
+        .navbar-brand { font-weight: bold; color: #2c3e50; }
+        .hero-section { background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); color: white; padding: 60px 0; text-align: center; }
+        .card { border: none; box-shadow: 0 4px 6px rgba(0,0,0,0.05); margin-bottom: 30px; }
+        .video-container { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%; }
+        .video-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; border-radius: 8px; }
+    </style>
+<style>html { scroll-behavior: smooth; }</style></head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom sticky-top">
+<div class="container">
+<a class="navbar-brand" href="/">POCOAPOCO FOUNDATION</a><div class="d-flex flex-wrap justify-content-center align-items-center gap-2 mx-auto my-2"><a class="btn btn-sm btn-outline-primary" href="#quienes-somos-fundacion">Quiénes somos</a><a class="btn btn-sm btn-outline-primary" href="#mapas">Mapas</a><a class="btn btn-sm btn-outline-primary" href="#publicaciones">Publicaciones</a><a class="btn btn-sm btn-outline-primary" href="#convocatoria-editorial">Convocatoria editorial</a><a class="btn btn-sm btn-outline-primary" href="#contacto">Contacto</a></div>
+<div class="d-flex ms-auto">
+                {% for lang in idiomas %}
+                    <a class="btn btn-sm {% if idioma_actual == lang.codigo %}btn-primary{% else %}btn-outline-secondary{% endif %} me-1" href="/{{ lang.codigo }}/">
+                        {{ lang.nombre }}
+                    </a>
+                {% endfor %}
+            </div>
+</div>
+</nav>
+
+<!-- ================================= -->
+<!--          MAPAS RECIENTES          -->
+<!-- ================================= -->
+<section class="container my-5" id="mapas">
+<div class="text-center mb-4">
+<h2 class="fw-bold">
+            🌎 Mapas recientes
+        </h2>
+<p class="text-muted">
+            Monitoreo global de Data Poco a Poco
+        </p>
+</div>
+<div class="row justify-content-center">
+<!-- MAPA ACTUAL -->
+<div class="col-lg-6 mb-4">
+<div class="card h-100 p-3">
+<h3 class="h5 text-center fw-bold mb-3">
+                    🔥 Mapa actual
+                </h3>
+<img alt="Mapa actual de incendios de Data Poco a Poco" class="img-fluid rounded" src="/media/mapas/MapaIncendiosDatapocoapoco.png"/>
+<p class="text-center text-muted mt-3 mb-0">
+                    Actualización más reciente
+                </p>
+</div>
+</div>
+<!-- MAPA ANTERIOR -->
+<div class="col-lg-6 mb-4">
+<div class="card h-100 p-3">
+<h3 class="h5 text-center fw-bold mb-3">
+                    🌎 Mapa anterior
+                </h3>
+<img alt="Mapa anterior de Data Poco a Poco" class="img-fluid rounded" src="/media/mapas/PrimerMapaDatapocoapoco_logo.png"/>
+<p class="text-center text-muted mt-3 mb-0">
+                    Publicación anterior
+                </p>
+</div>
+</div>
+</div>
+</section>
+<!-- =============================== -->
+<!--       TIMELINE DE X             -->
+<!-- =============================== -->
+<section class="container my-4" id="publicaciones">
+<div class="row justify-content-center">
+<div class="col-md-8">
+<div class="card p-4">
+<h2 class="text-center mb-3">
+                        🌎 Últimos mapas
+                    </h2>
+<p class="text-center text-muted">
+                        观界 GEO · @datapocoapoco
+                    </p>
+<a class="twitter-timeline" data-height="600" data-theme="light" href="https://x.com/datapocoapoco">
+                        Publicaciones de @datapocoapoco
+                    </a>
+<script async="" charset="utf-8" src="https://platform.twitter.com/widgets.js">
+</script>
+</div>
+</div>
+</div>
+</section>
+<header class="hero-section">
+<div class="container">
+<h1 class="display-4 fw-bold">Preservando las Lenguas Indígenas</h1>
+<p class="lead" style="line-height: 1.8; margin-top: 15px; font-family: 'Georgia', serif; letter-spacing: 1px;">
+<span style="font-size: 1.4em; color: #CD853F; text-transform: uppercase; font-weight: bold;">M</span>
+<span style="font-size: 0.9em; color: #556B2F; text-transform: lowercase;">i</span>
+<span style="font-size: 1.2em; color: #8B4513; text-transform: uppercase;">T</span>
+<span style="font-size: 1.5em; color: #2E8B57; text-transform: uppercase; font-weight: bold;">O</span>
+<span style="font-size: 1.0em; color: #D2691E; text-transform: lowercase;">l</span>
+<span style="font-size: 1.3em; color: #B8860B; text-transform: uppercase;">O</span>
+<span style="font-size: 0.9em; color: #A0522D; text-transform: lowercase;">g</span>
+<span style="font-size: 1.4em; color: #556B2F; text-transform: uppercase; font-weight: bold;">Í</span>
+<span style="font-size: 1.1em; color: #CD853F; text-transform: uppercase;">A</span>
+<span style="margin: 0 10px; color: #ccc;">|</span> <span style="font-size: 1.5em; color: #2E8B57; text-transform: uppercase; font-weight: bold;">S</span>
+<span style="font-size: 0.9em; color: #8B4513; text-transform: lowercase;">a</span>
+<span style="font-size: 1.3em; color: #CD853F; text-transform: uppercase;">B</span>
+<span style="font-size: 1.1em; color: #D2691E; text-transform: lowercase;">e</span>
+<span style="font-size: 1.4em; color: #556B2F; text-transform: uppercase; font-weight: bold;">R</span>
+<span style="font-size: 1.0em; color: #B8860B; text-transform: lowercase;">e</span>
+<span style="font-size: 1.2em; color: #8FBC8F; text-transform: uppercase;">S</span>
+<span style="margin: 0 3px;"></span> <span style="font-size: 1.6em; color: #A0522D; text-transform: uppercase; font-weight: bold;">A</span>
+<span style="font-size: 0.9em; color: #556B2F; text-transform: lowercase;">n</span>
+<span style="font-size: 1.3em; color: #CD853F; text-transform: uppercase;">C</span>
+<span style="font-size: 1.1em; color: #2E8B57; text-transform: lowercase;">e</span>
+<span style="font-size: 1.5em; color: #8B4513; text-transform: uppercase; font-weight: bold;">S</span>
+<span style="font-size: 1.2em; color: #D2691E; text-transform: uppercase;">T</span>
+<span style="font-size: 1.0em; color: #8FBC8F; text-transform: lowercase;">r</span>
+<span style="font-size: 1.4em; color: #B8860B; text-transform: uppercase; font-weight: bold;">A</span>
+<span style="font-size: 0.9em; color: #A0522D; text-transform: lowercase;">l</span>
+<span style="font-size: 1.3em; color: #556B2F; text-transform: uppercase;">E</span>
+<span style="font-size: 1.1em; color: #CD853F; text-transform: lowercase;">s</span>
+<span style="margin: 0 10px; color: #ccc;">|</span> <span style="font-size: 1.5em; color: #8B4513; text-transform: uppercase; font-weight: bold;">H</span>
+<span style="font-size: 1.0em; color: #CD853F; text-transform: lowercase;">i</span>
+<span style="font-size: 1.3em; color: #556B2F; text-transform: uppercase;">S</span>
+<span style="font-size: 0.9em; color: #2E8B57; text-transform: lowercase;">t</span>
+<span style="font-size: 1.4em; color: #D2691E; text-transform: uppercase; font-weight: bold;">O</span>
+<span style="font-size: 1.1em; color: #B8860B; text-transform: lowercase;">r</span>
+<span style="font-size: 1.3em; color: #A0522D; text-transform: uppercase;">I</span>
+<span style="font-size: 1.0em; color: #8FBC8F; text-transform: lowercase;">a</span>
+<span style="margin: 0 3px;"></span>
+<span style="font-size: 1.4em; color: #2E8B57; text-transform: uppercase; font-weight: bold;">O</span>
+<span style="font-size: 0.9em; color: #CD853F; text-transform: lowercase;">r</span>
+<span style="font-size: 1.3em; color: #8B4513; text-transform: uppercase;">A</span>
+<span style="font-size: 1.1em; color: #D2691E; text-transform: lowercase;">l</span>
+<span style="margin: 0 10px; color: #ccc;">|</span> <span style="font-size: 1.5em; color: #A0522D; text-transform: uppercase; font-weight: bold;">M</span>
+<span style="font-size: 1.0em; color: #8FBC8F; text-transform: lowercase;">e</span>
+<span style="font-size: 1.3em; color: #556B2F; text-transform: uppercase;">M</span>
+<span style="font-size: 0.9em; color: #CD853F; text-transform: lowercase;">o</span>
+<span style="font-size: 1.4em; color: #B8860B; text-transform: uppercase; font-weight: bold;">R</span>
+<span style="font-size: 1.1em; color: #2E8B57; text-transform: lowercase;">i</span>
+<span style="font-size: 1.3em; color: #8B4513; text-transform: uppercase;">A</span>
+<span style="margin: 0 3px;"></span>
+<span style="font-size: 1.6em; color: #D2691E; text-transform: uppercase; font-weight: bold;">H</span>
+<span style="font-size: 0.9em; color: #556B2F; text-transform: lowercase;">i</span>
+<span style="font-size: 1.3em; color: #CD853F; text-transform: uppercase;">S</span>
+<span style="font-size: 1.1em; color: #8FBC8F; text-transform: lowercase;">t</span>
+<span style="font-size: 1.5em; color: #A0522D; text-transform: uppercase; font-weight: bold;">Ó</span>
+<span style="font-size: 1.0em; color: #B8860B; text-transform: lowercase;">r</span>
+<span style="font-size: 1.3em; color: #2E8B57; text-transform: uppercase;">I</span>
+<span style="font-size: 0.9em; color: #8B4513; text-transform: lowercase;">c</span>
+<span style="font-size: 1.2em; color: #CD853F; text-transform: uppercase;">A</span>
+</p>
+</div>
+</header>
+<!-- Sección institucional Fundación Poco a Poco -->
+<section class="container my-5" id="quienes-somos-fundacion">
+<div class="row justify-content-center">
+<div class="col-lg-9">
+<div class="card border-0 shadow-sm p-4 p-md-5">
+<h2 class="h3 fw-bold text-primary mb-3">
+                        Fundación Poco a Poco
+                    </h2>
+<p class="lead" style="text-align: justify; line-height: 1.8;">
+                        Somos una organización sin ánimo de lucro fundada en
+                        la ciudad de Barranquilla en el año 2017 por
+                        <a href="https://scholar.google.com/citations?user=rVANKxAAAAAJ&amp;hl=en" rel="noopener noreferrer" target="_blank">
+                            Iván Enrique Carroll Janer
+                        </a>,
+                        doctor en Antropología Social de la Escuela Nacional
+                        de Antropología e Historia (ENAH) de la Ciudad de México.
+                    </p>
+<p style="text-align: justify; line-height: 1.8;">
+                        Trabajamos por la preservación de las lenguas indígenas,
+                        la memoria histórica y la transmisión de saberes
+                        ancestrales, promoviendo iniciativas educativas,
+                        culturales y de divulgación.
+                    </p>
+</div>
+</div>
+</div>
+</section>
+<!-- Fin sección institucional -->
+<main class="container my-5">
+<div class="row justify-content-center">
+<div class="col-md-9">
+                
+                {% if publicaciones %}
+                    {% for pub in publicaciones %}
+                        <div class="card p-4 mb-4">
+<h2 class="h3 border-bottom pb-2 text-primary fw-bold">{{ pub.titulo }}</h2>
+<p class="lead" style="white-space: pre-line; text-align: justify; font-size: 1.1rem; line-height: 1.8;">
+                                {{ pub.contenido }}
+                            </p>
+                            
+                            {% if pub.url_video %}
+                                <div class="mt-4" style="text-align: center; padding: 20px; background-color: #fdfaf6; border-radius: 8px; border: 1px solid #f3e5d8;">
+<h4 class="h5 mb-2 fw-bold text-secondary" style="font-family: 'Georgia', serif;">📚 Multimedia: Audiolibro en Línea</h4>
+<p style="font-family: 'Georgia', serif; color: #666; font-size: 0.95rem; margin-bottom: 15px;">
+                                        Mi pueblo murui. Audiolibro infantil en lengua uitoto murui en nuestro canal de YouTube.
+                                    </p>
+<a href="{{ pub.url_video }}" rel="noopener noreferrer" style="display: inline-flex; align-items: center; justify-content: center; background-color: #c0392b; color: white; padding: 10px 20px; text-          decoration: none; font-weight: bold; border-radius: 5px; font-size: 1rem; box-shadow: 0 3px 6px rgba(0,0,0,0.1); transition: background-color 0.3s, transform 0.2s;" target="_blank">
+<span style="font-size: 1.1em; margin-right: 8px;">▶</span> Ver Audiolibro en YouTube
+                                    </a>
+</div>
+                {% endif %}
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="alert alert-info text-center">
+                        No hay publicaciones disponibles para este idioma en este momento.
+                    </div>
+                {% endif %}
+                
+            </div>
+</div>
+</main>
+<footer class="bg-dark text-white text-center py-4 mt-5">
+<div class="container">
+<p class="mb-0">© 2026 Fundación Poco a Poco. Todos los derechos reservados.</p>
+</div>
+</footer>
+</body>
+</html>
+<section id="convocatoria-editorial" style="max-width: 800px; margin: 50px auto; padding: 30px; font-family: 'Georgia', serif; background: #ffffff; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border-top: 5px solid #2b7a78;">
+<div style="text-align: center; margin-bottom: 30px;">
+<span style="background-color: #e6f4f1; color: #2b7a78; padding: 5px 15px; border-radius: 20px; font-size: 0.9em; font-weight: bold; text-transform: uppercase; letter-spacing: 1px;">Convocatoria Abierta</span>
+<h2 style="color: #333; margin-top: 15px; font-size: 2em; line-height: 1.3;">
+            Buscamos editor/a y voz en lengua tikuna para nuestro segundo cuento infantil bilingüe 📚🎙️
+        </h2>
+</div>
+<p style="color: #555; line-height: 1.6; font-size: 1.1em;">
+        En la <strong>Fundación Poco a Poco</strong> seguimos trabajando por la preservación de las lenguas indígenas, la memoria histórica y la transmisión de saberes ancestrales. Nos emociona abrir este espacio para encontrar a la persona idónea que nos acompañe en la edición y la creación del formato de audio de nuestro segundo cuento infantil ilustrado, el cual será publicado en <strong>lengua tikuna y castellano</strong>.
+    </p>
+<div style="background: #f9f9f9; padding: 20px; border-radius: 8px; margin: 25px 0; border-left: 4px solid #2b7a78;">
+<h3 style="margin-top: 0; color: #2b7a78;">🎯 ¿A quién buscamos?</h3>
+<p style="color: #444; line-height: 1.6; margin-bottom: 10px;">
+            Un/a profesional en Literatura, Lingüística, Pedagogía, Antropología Social o áreas afines, con una profunda sensibilidad hacia la diversidad lingüística.
+        </p>
+<p style="color: #2b7a78; font-weight: bold; margin-bottom: 0;">
+            👉 Requisito clave: Buscamos idealmente a un/a hablante nativo/a de la lengua tikuna o lingüista especializado/a que pueda realizar la lectura en voz alta (locución/audio) del cuento para su versión en formato de audiolibro.
+        </p>
+</div>
+<div style="margin-bottom: 25px;">
+<h3 style="color: #333; font-size: 1.3em;">🛠️ Retos del proyecto:</h3>
+<ul style="color: #555; line-height: 1.8; padding-left: 20px;">
+<li><strong>Cuidado Editorial:</strong> Revisión y corrección de estilo de la estructura narrativa infantil en su versión bilingüe (Castellano - Tikuna).</li>
+<li><strong>Lectura y Grabación:</strong> Realizar la lectura en voz alta del cuento infantil en tikuna, asegurando la correcta pronunciación, ritmo y la musicalidad propia de la lengua.</li>
+<li><strong>Coherencia Cultural:</strong> Velar porque el texto y el audio transmitan con respeto la cosmovisión y el saber ancestral del pueblo tikuna.</li>
+</ul>
+</div>
+<div style="display: flex; gap: 15px; flex-wrap: wrap; margin: 30px 0; background: #fdfaf6; padding: 20px; border-radius: 8px; border: 1px solid #f3e5d8;">
+<div style="flex: 1; min-width: 200px;">
+<h4 style="margin: 0; color: #b8860b; font-size: 0.9em; text-transform: uppercase;">📅 Límite de Postulación</h4>
+<p style="margin: 5px 0 0 0; font-size: 1.1em; font-weight: bold; color: #333;">1 de octubre de 2026</p>
+</div>
+<div style="flex: 1; min-width: 200px;">
+<h4 style="margin: 0; color: #b8860b; font-size: 0.9em; text-transform: uppercase;">💬 Entrevistas</h4>
+<p style="margin: 5px 0 0 0; font-size: 1.1em; font-weight: bold; color: #333;">Hasta el 15 de octubre de 2026</p>
+</div>
+<div style="flex: 1; min-width: 200px;">
+<h4 style="margin: 0; color: #b8860b; font-size: 0.9em; text-transform: uppercase;">💼 Retribución</h4>
+<p style="margin: 5px 0 0 0; font-size: 1.1em; font-weight: bold; color: #333;">A convenir según perfil</p>
+</div>
+</div>
+<div style="text-align: center; margin-top: 30px; padding-top: 20px; border-top: 1px solid #eee;">
+<h3 style="color: #333; margin-bottom: 10px;">📩 ¿Cómo postularse?</h3>
+<p style="color: #666; margin-bottom: 20px;">
+            Envíanos tu hoja de vida al correo oficial de la Fundación Poco a Poco. En lo posible, adjunta un breve audio o video de prueba en tikuna o contándonos tu motivación.
+        </p>
+<a href="mailto:info@datapocoapoco.org?subject=Convocatoria%20Editor%20y%20Voz%20Tikuna" style="display: inline-block; background-color: #2b7a78; color: white; padding: 12px 30px; text-decoration: none; font-weight: bold; border-radius: 5px; transition: background 0.3s; font-size: 1.1em;">
+            Enviar Postulación 📧
+        </a>
+</div>
+</section>
+
+{% if idioma_cod == 'en' %}
+    <section style="max-width: 600px; margin: 40px auto; padding: 20px; font-family: Arial, sans-serif; background: #f9f9f9; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+<h2 style="text-align: center; color: #333; margin-bottom: 20px;">Contact Us</h2>
+<form action="https://formspree.io/f/xykrkzny" method="POST" style="display: flex; flex-direction: column; gap: 15px;">
+<input name="_captcha" type="hidden" value="false"/>
+<input name="_next" type="hidden" value="https://datapocoapoco.org"/>
+<input name="_registry" type="hidden" value="true"/>
+<div>
+<label style="display: block; margin-bottom: 5px; font-weight: bold; color: #555;">Name</label>
+<input name="name" required="" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;" type="text"/>
+</div>
+<div>
+<label style="display: block; margin-bottom: 5px; font-weight: bold; color: #555;">Email Address</label>
+                &lt;<textarea name="message" required="" rows="5" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; resize: vertical;"></textarea>
+</div>
+<button style="background-color: #2b7a78; color: white; padding: 12px; border: none; border-radius: 4px; font-size: 16px; cursor: pointer; font-weight: bold; transition: background 0.3s;" type="submit">
+                Send Message
+            </button>
+</form>
+<hr style="border: 0; border-top: 1px solid #eee; margin: 30px 0;"/>
+<div style="text-align: center; color: #666;">
+<p style="margin-bottom: 5px;">Would you prefer to write to us directly from your email?</p>
+<p style="font-size: 18px; font-weight: bold; margin: 0;">
+                📧 <a href="mailto:info@datapocoapoco.org" style="color: #2b7a78; text-decoration: none;">info@datapocoapoco.org</a>
+</p>
+</div>
+</section>
+    
+{% elif idioma_cod == 'fr' %}
+    <section style="max-width: 600px; margin: 40px auto; padding: 20px; font-family: Arial, sans-serif; background: #f9f9f9; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+<h2 style="text-align: center; color: #333; margin-bottom: 20px;">Contactez-nous</h2>
+<form action="https://formspree.io/f/xykrkzny" method="POST" style="display: flex; flex-direction: column; gap: 15px;">
+<input name="_captcha" type="hidden" value="false"/>
+<div>
+<label style="display: block; margin-bottom: 5px; font-weight: bold; color: #555;">Nom</label>
+<input name="name" required="" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;" type="text"/>
+</div>
+<div>
+<label style="display: block; margin-bottom: 5px; font-weight: bold; color: #555;">Adresse e-mail</label>
+<input name="email" required="" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;" type="email"/>
+</div>
+<div>
+<label style="display: block; margin-bottom: 5px; font-weight: bold; color: #555;">Message</label>
+<textarea name="message" required="" rows="5" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; resize: vertical;"></textarea>
+</div>
+<button style="background-color: #2b7a78; color: white; padding: 12px; border: none; border-radius: 4px; font-size: 16px; cursor: pointer; font-weight: bold; transition: background 0.3s;" type="submit">
+                Envoyer le message
+            </button>
+</form>
+<hr style="border: 0; border-top: 1px solid #eee; margin: 30px 0;"/>
+<div style="text-align: center; color: #666;">
+<p style="margin-bottom: 5px;">Vous préférez nous écrire directement depuis votre messagerie ?</p>
+<p style="font-size: 18px; font-weight: bold; margin: 0;">
+                📧 <a href="mailto:info@datapocoapoco.org" style="color: #2b7a78; text-decoration: none;">info@datapocoapoco.org</a>
+</p>
+</div>
+</section>
+
+{% elif idioma_cod == 'it' %}
+    <section style="max-width: 600px; margin: 40px auto; padding: 20px; font-family: Arial, sans-serif; background: #f9f9f9; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+<h2 style="text-align: center; color: #333; margin-bottom: 20px;">Contattaci</h2>
+<form action="https://formspree.io/f/xykrkzny" method="POST" style="display: flex; flex-direction: column; gap: 15px;">
+<input name="_captcha" type="hidden" value="false"/>
+<div>
+<label style="display: block; margin-bottom: 5px; font-weight: bold; color: #555;">Nome</label>
+<input name="name" required="" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;" type="text"/>
+</div>
+<div>
+<label style="display: block; margin-bottom: 5px; font-weight: bold; color: #555;">Indirizzo e-mail</label>
+<input name="email" required="" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;" type="email"/>
+</div>
+<div>
+<label style="display: block; margin-bottom: 5px; font-weight: bold; color: #555;">Messaggio</label>
+<textarea name="message" required="" rows="5" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; resize: vertical;"></textarea>
+</div>
+<button style="background-color: #2b7a78; color: white; padding: 12px; border: none; border-radius: 4px; font-size: 16px; cursor: pointer; font-weight: bold; transition: background 0.3s;" type="submit">
+                Invia il messaggio
+            </button>
+</form>
+<hr style="border: 0; border-top: 1px solid #eee; margin: 30px 0;"/>
+<div style="text-align: center; color: #666;">
+<p style="margin-bottom: 5px;">Preferisci scriverci direttamente dalla tua e-mail?</p>
+<p style="font-size: 18px; font-weight: bold; margin: 0;">
+                📧 <a href="mailto:info@datapocoapoco.org" style="color: #2b7a78; text-decoration: none;">info@datapocoapoco.org</a>
+</p>
+</div>
+</section>
+
+{% else %}
+    <section id="contacto" style="max-width: 600px; margin: 40px auto; padding: 20px; font-family: Arial, sans-serif; background: #f9f9f9; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+<h2 style="text-align: center; color: #333; margin-bottom: 20px;">Contáctanos</h2>
+<form action="https://formspree.io/f/xykrkzny" method="POST" style="display: flex; flex-direction: column; gap: 15px;">
+<input name="_captcha" type="hidden" value="false"/>
+<div>
+<label style="display: block; margin-bottom: 5px; font-weight: bold; color: #555;">Nombre</label>
+<input name="name" required="" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;" type="text"/>
+</div>
+<div>
+<label style="display: block; margin-bottom: 5px; font-weight: bold; color: #555;">Correo Electrónico</label>
+<input name="email" required="" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;" type="email"/>
+</div>
+<div>
+<label style="display: block; margin-bottom: 5px; font-weight: bold; color: #555;">Mensaje</label>
+<textarea name="message" required="" rows="5" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; resize: vertical;"></textarea>
+</div>
+<button style="background-color: #2b7a78; color: white; padding: 12px; border: none; border-radius: 4px; font-size: 16px; cursor: pointer; font-weight: bold; transition: background 0.3s;" type="submit">
+                Enviar Mensaje
+            </button>
+</form>
+<hr style="border: 0; border-top: 1px solid #eee; margin: 30px 0;"/>
+<div style="text-align: center; color: #666;">
+<p style="margin-bottom: 5px;">¿Prefieres escribirnos directamente desde tu correo?</p>
+<p style="font-size: 18px; font-weight: bold; margin: 0;">
+                📧 <a href="mailto:info@datapocoapoco.org" style="color: #2b7a78; text-decoration: none;">info@datapocoapoco.org</a>
+</p>
+</div>
+</section>
+{% endif %}

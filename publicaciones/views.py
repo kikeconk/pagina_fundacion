@@ -28,3 +28,19 @@ def pagina_inicio(request, idioma_cod="es"):
     }
 
     return render(request, "publicaciones/index.html", contexto)
+
+
+def pagina_lenguas(request):
+    return render(
+        request,
+        "publicaciones/lenguas.html",
+        {"idioma_actual": "es"}
+    )
+
+
+def pagina_cambio_climatico(request):
+    return render(
+        request,
+        "publicaciones/cambio_climatico.html",
+        {"idioma_actual": "es"}
+    )

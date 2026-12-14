@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+
+<html lang="{{ idioma_actual }}">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Fundación Poco a Poco</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+<style>
+        body { background-color: #f8f9fa; color: #333; }
+        .navbar-brand { font-weight: bold; color: #2c3e50; }
+        .hero-section { background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%); color: white; padding: 60px 0; text-align: center; }
+        .card { border: none; box-shadow: 0 4px 6px rgba(0,0,0,0.05); margin-bottom: 30px; }
+        .video-container { position: relative; padding-bottom: 56.25%; height: 0; overflow: hidden; max-width: 100%; }
+        .video-container iframe { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border: 0; border-radius: 8px; }
+    </style>
+<style>html { scroll-behavior: smooth; }</style>
+<style>
+/* REDISENO VISUAL FUNDACION POCO A POCO */
+
+:root {
+    --poco-purple: #713b91;
+    --poco-purple-dark: #48245f;
+    --poco-orange: #f29a38;
+    --poco-bg: #f7f6f9;
+    --poco-text: #292631;
+    --poco-muted: #686574;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    background: var(--poco-bg);
+    color: var(--poco-text);
+    font-family: "Inter", "Segoe UI", Arial, sans-serif;
+    line-height: 1.7;
+}
+
+.navbar {
+    background: rgba(255,255,255,.96) !important;
+    backdrop-filter: blur(12px);
+    box-shadow: 0 4px 24px rgba(45,25,60,.07);
+    padding: 14px 0;
+}
+
+.navbar-brand {
+    color: var(--poco-purple-dark) !important;
+    font-weight: 800;
+    letter-spacing: .04em;
+}
+
+.navbar a {
+    transition: all .2s ease;
+}
+
+.navbar a:hover {
+    color: var(--poco-orange) !important;
+}
+
+h1, h2, h3, h4 {
+    color: var(--poco-purple-dark);
+    line-height: 1.25;
+    font-weight: 750;
+}
+
+h1 {
+    letter-spacing: -.03em;
+}
+
+section[id] {
+    scroll-margin-top: 100px;
+}
+
+section[id="mapas"],
+section[id="publicaciones"],
+section[id="quienes-somos-fundacion"],
+section[id="convocatoria-editorial"],
+section[id="contacto"] {
+    margin: 42px auto;
+    padding: clamp(24px, 5vw, 52px);
+    max-width: 1200px;
+    border-radius: 22px;
+    background: #fff;
+    box-shadow: 0 10px 35px rgba(45,25,60,.055);
+}
+
+section[id="convocatoria-editorial"] {
+    border-top: 5px solid var(--poco-orange);
+}
+
+.btn,
+button,
+a.btn {
+    border-radius: 999px;
+    font-weight: 650;
+    padding: 10px 22px;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.btn:hover,
+button:hover,
+a.btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 7px 18px rgba(70,35,90,.14);
+}
+
+.btn-primary {
+    background: var(--poco-purple) !important;
+    border-color: var(--poco-purple) !important;
+}
+
+.btn-primary:hover {
+    background: var(--poco-purple-dark) !important;
+}
+
+.btn-warning,
+.btn-orange {
+    background: var(--poco-orange) !important;
+    border-color: var(--poco-orange) !important;
+    color: #271a10 !important;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+.card {
+    border: 1px solid rgba(80,50,100,.08);
+    border-radius: 18px;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(45,25,60,.06);
+}
+
+.card img {
+    object-fit: cover;
+}
+
+p {
+    color: var(--poco-text);
+}
+
+footer {
+    background: var(--poco-purple-dark);
+    color: #fff;
+    padding: 35px 20px;
+}
+
+@media (max-width: 768px) {
+    section[id="mapas"],
+    section[id="publicaciones"],
+    section[id="quienes-somos-fundacion"],
+    section[id="convocatoria-editorial"],
+    section[id="contacto"] {
+        margin: 20px 12px;
+        padding: 22px 18px;
+        border-radius: 16px;
+    }
+
+    .navbar-brand {
+        font-size: .95rem;
+    }
+
+    h1 {
+        font-size: 2rem;
+    }
+
+    h2 {
+        font-size: 1.55rem;
+    }
+}
+</style>
+
+</head>
+<body>
+<nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom sticky-top">
+<div class="container-fluid flex-column">
+
+  <a class="navbar-brand mb-2" href="/">Fundación Poco a Poco</a>
+
+  <div class="d-flex flex-wrap justify-content-center align-items-center gap-2 w-100">
+
+    <div class="dropdown">
+      <button class="btn btn-sm btn-outline-primary dropdown-toggle"
+              type="button" data-bs-toggle="dropdown" aria-expanded="false">
+        {% if idioma_actual == 'en' %}Languages, cultures and ethnoeducation{% else %}Lenguas, culturas y etnoeducación{% endif %}
+      </button>
+      <ul class="dropdown-menu">
+        <li><a class="dropdown-item" href="#publicaciones">{% if idioma_actual == 'en' %}Children's stories{% else %}Cuentos infantiles{% endif %}</a></li>
+      </ul>
+    </div>
+
+    <div class="dropdown">
+      <button class="btn btn-sm btn-outline-primary dropdown-toggle"
+              type="button" data-bs-toggle="dropdown" aria-expanded="false">
+        {% if idioma_actual == 'en' %}Climate change and sustainable development{% else %}Cambio climático y desarrollo sostenible{% endif %}
+      </button>
+      <ul class="dropdown-menu">
+        <li><a class="dropdown-item" href="#publicaciones">{% if idioma_actual == 'en' %}Inclusion and social development{% else %}Inclusión y desarrollo social{% endif %}</a></li>
+        <li><a class="dropdown-item" href="#publicaciones">{% if idioma_actual == 'en' %}Sustainable economy{% else %}Economía sostenible{% endif %}</a></li>
+        <li><a class="dropdown-item" href="#publicaciones">{% if idioma_actual == 'en' %}Tourism{% else %}Turismo{% endif %}</a></li>
+        <li><hr class="dropdown-divider"></li>
+        <li><h6 class="dropdown-header">{% if idioma_actual == 'en' %}Remote sensing and geospatial technologies{% else %}Sensores remotos y tecnologías geoespaciales{% endif %}</h6></li>
+        <li><a class="dropdown-item" href="#publicaciones">{% if idioma_actual == 'en' %}Agriculture{% else %}Agricultura{% endif %}</a></li>
+        <li><a class="dropdown-item" href="#publicaciones">{% if idioma_actual == 'en' %}Sustainable cities{% else %}Ciudades sostenibles{% endif %}</a></li>
+        <li><a class="dropdown-item" href="#publicaciones">{% if idioma_actual == 'en' %}Earth observation{% else %}Observación de la Tierra{% endif %}</a></li>
+        <li><a class="dropdown-item" href="#publicaciones">{% if idioma_actual == 'en' %}Cartography and geospatial analysis{% else %}Cartografía y análisis geoespacial{% endif %}</a></li>
+      </ul>
+    </div>
+
+    <a class="btn btn-sm btn-outline-primary" href="#quienes-somos-fundacion">
+      {% if idioma_actual == 'en' %}Historical memory and peacebuilding{% else %}Memoria histórica y construcción de paz{% endif %}
+    </a>
+
+    <a class="btn btn-sm btn-outline-primary" href="#publicaciones">
+      {% if idioma_actual == 'en' %}Research and scientific knowledge{% else %}Investigación y conocimiento científico{% endif %}
+    </a>
+
+    <a class="btn btn-sm btn-outline-primary" href="#publicaciones">
+      {% if idioma_actual == 'en' %}Publications and outreach{% else %}Publicaciones y divulgación{% endif %}
+    </a>
+
+  </div>
+
+  <div class="d-flex justify-content-center mt-2">
+    {% for lang in idiomas %}
+      {% if lang.codigo == 'es' or lang.codigo == 'en' %}
+        <a class="btn btn-sm {% if idioma_actual == lang.codigo %}btn-primary{% else %}btn-outline-secondary{% endif %} me-1"
+           href="{% if lang.codigo == 'es' %}/{% else %}/{{ lang.codigo }}/{% endif %}">
+          {{ lang.nombre }}
+        </a>
+      {% endif %}
+    {% endfor %}
+  </div>
+
+</div>
+</nav>
+<header class="hero-section">
+<div class="container">
+<h1 class="display-4 fw-bold">Preservando las Lenguas Indígenas</h1>
+<p class="lead" style="line-height: 1.8; margin-top: 15px; font-family: 'Georgia', serif; letter-spacing: 1px;">
+<span style="font-size: 1.4em; color: #CD853F; text-transform: uppercase; font-weight: bold;">M</span>
+<span style="font-size: 0.9em; color: #556B2F; text-transform: lowercase;">i</span>
+<span style="font-size: 1.2em; color: #8B4513; text-transform: uppercase;">T</span>
+<span style="font-size: 1.5em; color: #2E8B57; text-transform: uppercase; font-weight: bold;">O</span>
+<span style="font-size: 1.0em; color: #D2691E; text-transform: lowercase;">l</span>
+<span style="font-size: 1.3em; color: #B8860B; text-transform: uppercase;">O</span>
+<span style="font-size: 0.9em; color: #A0522D; text-transform: lowercase;">g</span>
+<span style="font-size: 1.4em; color: #556B2F; text-transform: uppercase; font-weight: bold;">Í</span>
+<span style="font-size: 1.1em; color: #CD853F; text-transform: uppercase;">A</span>
+<span style="margin: 0 10px; color: #ccc;">|</span> <span style="font-size: 1.5em; color: #2E8B57; text-transform: uppercase; font-weight: bold;">S</span>
+<span style="font-size: 0.9em; color: #8B4513; text-transform: lowercase;">a</span>
+<span style="font-size: 1.3em; color: #CD853F; text-transform: uppercase;">B</span>
+<span style="font-size: 1.1em; color: #D2691E; text-transform: lowercase;">e</span>
+<span style="font-size: 1.4em; color: #556B2F; text-transform: uppercase; font-weight: bold;">R</span>
+<span style="font-size: 1.0em; color: #B8860B; text-transform: lowercase;">e</span>
+<span style="font-size: 1.2em; color: #8FBC8F; text-transform: uppercase;">S</span>
+<span style="margin: 0 3px;"></span> <span style="font-size: 1.6em; color: #A0522D; text-transform: uppercase; font-weight: bold;">A</span>
+<span style="font-size: 0.9em; color: #556B2F; text-transform: lowercase;">n</span>
+<span style="font-size: 1.3em; color: #CD853F; text-transform: uppercase;">C</span>
+<span style="font-size: 1.1em; color: #2E8B57; text-transform: lowercase;">e</span>
+<span style="font-size: 1.5em; color: #8B4513; text-transform: uppercase; font-weight: bold;">S</span>
+<span style="font-size: 1.2em; color: #D2691E; text-transform: uppercase;">T</span>
+<span style="font-size: 1.0em; color: #8FBC8F; text-transform: lowercase;">r</span>
+<span style="font-size: 1.4em; color: #B8860B; text-transform: uppercase; font-weight: bold;">A</span>
+<span style="font-size: 0.9em; color: #A0522D; text-transform: lowercase;">l</span>
+<span style="font-size: 1.3em; color: #556B2F; text-transform: uppercase;">E</span>
+<span style="font-size: 1.1em; color: #CD853F; text-transform: lowercase;">s</span>
+<span style="margin: 0 10px; color: #ccc;">|</span> <span style="font-size: 1.5em; color: #8B4513; text-transform: uppercase; font-weight: bold;">H</span>
+<span style="font-size: 1.0em; color: #CD853F; text-transform: lowercase;">i</span>
+<span style="font-size: 1.3em; color: #556B2F; text-transform: uppercase;">S</span>
+<span style="font-size: 0.9em; color: #2E8B57; text-transform: lowercase;">t</span>
+<span style="font-size: 1.4em; color: #D2691E; text-transform: uppercase; font-weight: bold;">O</span>
+<span style="font-size: 1.1em; color: #B8860B; text-transform: lowercase;">r</span>
+<span style="font-size: 1.3em; color: #A0522D; text-transform: uppercase;">I</span>
+<span style="font-size: 1.0em; color: #8FBC8F; text-transform: lowercase;">a</span>
+<span style="margin: 0 3px;"></span>
+<span style="font-size: 1.4em; color: #2E8B57; text-transform: uppercase; font-weight: bold;">O</span>
+<span style="font-size: 0.9em; color: #CD853F; text-transform: lowercase;">r</span>
+<span style="font-size: 1.3em; color: #8B4513; text-transform: uppercase;">A</span>
+<span style="font-size: 1.1em; color: #D2691E; text-transform: lowercase;">l</span>
+<span style="margin: 0 10px; color: #ccc;">|</span> <span style="font-size: 1.5em; color: #A0522D; text-transform: uppercase; font-weight: bold;">M</span>
+<span style="font-size: 1.0em; color: #8FBC8F; text-transform: lowercase;">e</span>
+<span style="font-size: 1.3em; color: #556B2F; text-transform: uppercase;">M</span>
+<span style="font-size: 0.9em; color: #CD853F; text-transform: lowercase;">o</span>
+<span style="font-size: 1.4em; color: #B8860B; text-transform: uppercase; font-weight: bold;">R</span>
+<span style="font-size: 1.1em; color: #2E8B57; text-transform: lowercase;">i</span>
+<span style="font-size: 1.3em; color: #8B4513; text-transform: uppercase;">A</span>
+<span style="margin: 0 3px;"></span>
+<span style="font-size: 1.6em; color: #D2691E; text-transform: uppercase; font-weight: bold;">H</span>
+<span style="font-size: 0.9em; color: #556B2F; text-transform: lowercase;">i</span>
+<span style="font-size: 1.3em; color: #CD853F; text-transform: uppercase;">S</span>
+<span style="font-size: 1.1em; color: #8FBC8F; text-transform: lowercase;">t</span>
+<span style="font-size: 1.5em; color: #A0522D; text-transform: uppercase; font-weight: bold;">Ó</span>
+<span style="font-size: 1.0em; color: #B8860B; text-transform: lowercase;">r</span>
+<span style="font-size: 1.3em; color: #2E8B57; text-transform: uppercase;">I</span>
+<span style="font-size: 0.9em; color: #8B4513; text-transform: lowercase;">c</span>
+<span style="font-size: 1.2em; color: #CD853F; text-transform: uppercase;">A</span>
+</p>
+</div>
+</header>
+
+<!-- ================================= -->
+
+
+
+<!-- Sección institucional Fundación Poco a Poco -->
+<section class="container my-5" id="quienes-somos-fundacion">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+            <div class="card border-0 shadow-sm p-4 p-md-5">
+
+                <h2 class="h3 fw-bold text-primary mb-3">
+                    Fundación Poco a Poco
+                </h2>
+
+                <p class="lead" style="text-align: justify; line-height: 1.8;">
+                    Somos una organización sin ánimo de lucro fundada en
+                    Barranquilla en el año 2017 por
+                    <a href="https://scholar.google.com/citations?user=rVANKxAAAAAJ&amp;hl=en"
+                       rel="noopener noreferrer" target="_blank">
+                        Iván Enrique Carroll Janer
+                    </a>,
+                    doctor en Antropología Social de la Escuela Nacional
+                    de Antropología e Historia (ENAH) de la Ciudad de México.
+                </p>
+
+                <p style="text-align: justify; line-height: 1.8;">
+                    Trabajamos por la preservación de la diversidad cultural,
+                    la generación y divulgación del conocimiento científico,
+                    la construcción de paz y el desarrollo sostenible.
+                    Articulamos investigación, educación, memoria histórica,
+                    tecnologías y publicaciones para contribuir al bienestar
+                    de las comunidades y a la transformación social.
+                </p>
+
+                <h2 class="h3 fw-bold text-primary mt-4 mb-3">
+                    ¿Qué hacemos?
+                </h2>
+
+                <p style="text-align: justify; line-height: 1.8;">
+                    Nuestro trabajo se organiza en cinco líneas estratégicas:
+                </p>
+
+                <div class="row g-4 mt-2">
+
+                    <div class="col-md-6">
+                        <div class="h-100 p-4 rounded border">
+                            <h3 class="h5 fw-bold text-primary">
+                                1. Lenguas, culturas y etnoeducación
+                            </h3>
+                            <p style="text-align: justify; line-height: 1.8;">
+                                Promovemos la recuperación, preservación y
+                                divulgación de las lenguas indígenas, los
+                                saberes ancestrales, la diversidad cultural
+                                y los procesos de etnoeducación, especialmente
+                                entre niñas, niños y jóvenes.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="h-100 p-4 rounded border">
+                            <h3 class="h5 fw-bold text-primary">
+                                2. Cambio climático y desarrollo sostenible
+                            </h3>
+                            <p style="text-align: justify; line-height: 1.8;">
+                                Impulsamos alternativas de desarrollo rural
+                                y económico sostenible, conservación ambiental
+                                y turismo responsable. Incorporamos tecnologías
+                                geoespaciales y sensores remotos para analizar
+                                y monitorear los territorios, fortalecer la
+                                agricultura, promover el uso sostenible de
+                                los recursos naturales y contribuir a la
+                                adaptación al cambio climático y la seguridad
+                                alimentaria. Apoyamos iniciativas que mejoren
+                                la productividad agrícola, reduzcan las
+                                desigualdades y contribuyan a la lucha contra
+                                el hambre.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="h-100 p-4 rounded border">
+                            <h3 class="h5 fw-bold text-primary">
+                                3. Memoria histórica y construcción de paz
+                            </h3>
+                            <p style="text-align: justify; line-height: 1.8;">
+                                Acompañamos iniciativas de memoria histórica,
+                                historia oral y reconocimiento de las
+                                experiencias de las comunidades, especialmente
+                                de poblaciones víctimas de la violencia y en
+                                situación de vulnerabilidad, como aporte a
+                                la construcción de paz.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="h-100 p-4 rounded border">
+                            <h3 class="h5 fw-bold text-primary">
+                                4. Investigación y conocimiento científico
+                            </h3>
+                            <p style="text-align: justify; line-height: 1.8;">
+                                Desarrollamos y promovemos investigaciones,
+                                estudios y proyectos científicos, de manera
+                                independiente o en colaboración con
+                                instituciones académicas, organizaciones
+                                y comunidades, favoreciendo la generación
+                                y apropiación social del conocimiento.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="h-100 p-4 rounded border">
+                            <h3 class="h5 fw-bold text-primary">
+                                5. Publicaciones y divulgación
+                            </h3>
+                            <p style="text-align: justify; line-height: 1.8;">
+                                Difundimos conocimientos, investigaciones,
+                                experiencias y actividades mediante
+                                publicaciones, libros, revistas, encuentros,
+                                seminarios, congresos y otros espacios de
+                                comunicación, contribuyendo al diálogo
+                                entre ciencia, cultura y sociedad.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Fin sección institucional -->
+<main class="container my-5">
+<div class="row justify-content-center">
+<div class="col-md-9">
+                
+                {% if publicaciones %}
+                    {% for pub in publicaciones %}
+                        <div class="card p-4 mb-4">
+<h2 class="h3 border-bottom pb-2 text-primary fw-bold">{{ pub.titulo }}</h2>
+<p class="lead" style="white-space: pre-line; text-align: justify; font-size: 1.1rem; line-height: 1.8;">
+                                {{ pub.contenido }}
+                            </p>
+                            
+                            {% if pub.url_video %}
+                                <div class="mt-4" style="text-align: center; padding: 20px; background-color: #fdfaf6; border-radius: 8px; border: 1px solid #f3e5d8;">
+<h4 class="h5 mb-2 fw-bold text-secondary" style="font-family: 'Georgia', serif;">📚 Multimedia: Audiolibro en Línea</h4>
+<p style="font-family: 'Georgia', serif; color: #666; font-size: 0.95rem; margin-bottom: 15px;">
+                                        Mi pueblo murui. Audiolibro infantil en lengua uitoto murui en nuestro canal de YouTube.
+                                    </p>
+<a href="{{ pub.url_video }}" rel="noopener noreferrer" style="display: inline-flex; align-items: center; justify-content: center; background-color: #c0392b; color: white; padding: 10px 20px; text-          decoration: none; font-weight: bold; border-radius: 5px; font-size: 1rem; box-shadow: 0 3px 6px rgba(0,0,0,0.1); transition: background-color 0.3s, transform 0.2s;" target="_blank">
+<span style="font-size: 1.1em; margin-right: 8px;">▶</span> Ver Audiolibro en YouTube
+                                    </a>
+</div>
+                {% endif %}
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="alert alert-info text-center">
+                        No hay publicaciones disponibles para este idioma en este momento.
+                    </div>
+                {% endif %}
+                
+            </div>
+</div>
+</main>
+<footer class="bg-dark text-white text-center py-4 mt-5">
+<div class="container">
+<p class="mb-0">© 2026 Fundación Poco a Poco. Todos los derechos reservados.</p>
+</div>
+</footer>
+</body>
+</html>
+<section id="convocatoria-editorial" style="max-width:1000px;margin:50px auto;padding:30px;font-family:Georgia,serif;
+ background:#fff;border-radius:12px;box-shadow:0 4px 15px rgba(0,0,0,.06);
+ border-top:5px solid #2b7a78;">
+<div style="text-align:center;margin-bottom:30px;">
+<span style="background:#e6f4f1;color:#2b7a78;padding:7px 16px;
+  border-radius:20px;font-size:.9em;font-weight:bold;text-transform:uppercase;">
+   Convocatoria abierta · Fundación Poco a Poco
+  </span>
+<h2 style="color:#333;margin-top:18px;font-size:2em;line-height:1.3;">
+   Convocatoria editorial bilingüe: castellano – tikuna 📚
+  </h2>
+<p style="color:#666;font-size:1.15em;">
+   Edición, diseño, producción sonora, impresión y distribución de libro infantil
+   etnoeducativo e interactivo.
+  </p>
+</div>
+<p style="color:#555;line-height:1.8;font-size:1.08em;">
+  La Fundación Poco a Poco, comprometida con la preservación cultural,
+  la revitalización lingüística y el fortalecimiento territorial, trabaja
+  colaborativamente junto a una comunidad indígena Tikuna de la Amazonia
+  colombiana en la creación de un cuento infantil bilingüe.
+  La obra reúne saberes ancestrales, relatos tradicionales, relación con
+  la naturaleza y cuidado del territorio. Invitamos a editoriales y alianzas
+  de edición y diseño a presentar propuestas para convertir este proceso
+  comunitario en una publicación sensible, respetuosa y de alta calidad.
+ </p>
+<div style="background:#f3f8f7;padding:22px;border-radius:9px;margin:25px 0;
+ border-left:4px solid #2b7a78;">
+<h3 style="color:#2b7a78;margin-top:0;">🎯 Objetivo</h3>
+<p style="line-height:1.7;margin-bottom:0;">
+   Seleccionar una casa editorial o alianza que desarrolle el concepto,
+   diseño editorial, maquetación, integración sonora, impresión y distribución
+   del libro, en articulación con la Fundación y la comunidad.
+  </p>
+</div>
+<h3 style="color:#2b7a78;">🖌️ ¿Qué esperamos de las propuestas?</h3>
+<ul style="line-height:1.8;color:#555;">
+<li><strong>Concepto etnoeducativo y visual:</strong> integración armónica del texto bilingüe y las ilustraciones, con respeto por la iconografía, cosmovisión e identidad Tikuna.</li>
+<li><strong>Edición y diseño:</strong> propuesta editorial, cuidado de textos, diagramación, dirección de arte y preparación para impresión.</li>
+<li><strong>Integración sonora:</strong> narración en castellano y tikuna, voces de la comunidad y paisajes sonoros.</li>
+<li><strong>Accesibilidad:</strong> códigos QR por página o escena, escucha en línea y opción de descarga para lugares con conectividad limitada.</li>
+<li><strong>Formato digital:</strong> audiolibro ilustrado o ebook interactivo EPUB3 o plataforma educativa con lectura sincronizada.</li>
+<li><strong>Alternativa tecnológica:</strong> libro sonoro impreso con módulo integrado o lector, sujeto a viabilidad presupuestal.</li>
+</ul>
+<h3 style="color:#2b7a78;">📐 Formatos de referencia</h3>
+<div style="background:#fafafa;padding:20px;border-radius:8px;line-height:1.8;">
+<p><strong>Libro álbum impreso + audio QR</strong></p>
+<ul>
+<li>Tamaño sugerido: 21 × 28 cm horizontal o 23 × 23 cm.</li>
+<li>Papel propalcote mate o ecológico de 150 g, impresión 4×4 colores.</li>
+<li>Tapa dura o rústica cosida de alta resistencia.</li>
+<li>Extensión estimada: 32 a 40 páginas ilustradas.</li>
+<li>QR para escuchar el relato en tikuna y castellano.</li>
+</ul>
+<p><strong>Kit etnoeducativo híbrido</strong></p>
+<p>
+   Libro impreso, recurso descargable o tarjeta de memoria con audiolibro
+   y guía de mediación lectora para docentes y sabedores, pensando también
+   en escuelas rurales sin internet.
+  </p>
+</div>
+<h3 style="color:#2b7a78;">📦 Escenarios de impresión</h3>
+<div style="display:flex;flex-wrap:wrap;gap:15px;margin:20px 0;">
+<div style="flex:1;min-width:190px;background:#f3f8f7;padding:18px;border-radius:8px;">
+<h4>Base · 500 ejemplares</h4>
+<p>Comunidad indígena, escuelas regionales y bibliotecas locales.</p>
+</div>
+<div style="flex:1;min-width:190px;background:#f3f8f7;padding:18px;border-radius:8px;">
+<h4>Estándar · 1.000</h4>
+<p>Distribución comunitaria e institucional, ferias y librerías nacionales.</p>
+</div>
+<div style="flex:1;min-width:190px;background:#f3f8f7;padding:18px;border-radius:8px;">
+<h4>Ampliado · 2.000</h4>
+<p>Mayor cobertura educativa y distribución comercial nacional.</p>
+</div>
+</div>
+<h3 style="color:#2b7a78;">💰 Propuesta económica</h3>
+<p style="line-height:1.8;color:#555;">
+  Presentar cotización detallada en pesos colombianos (COP), discriminando:
+ </p>
+<ul style="line-height:1.8;color:#555;">
+<li>Edición, corrección bilingüe y diagramación.</li>
+<li>Dirección de arte, integración gráfica y preprensa.</li>
+<li>Producción, edición y postproducción de audio; alojamiento o vinculación.</li>
+<li>Impresión y acabados para los tres escenarios de tiraje.</li>
+<li>Modelo de alianza: coedición, servicios editoriales, distribución o regalías.</li>
+</ul>
+<h3 style="color:#2b7a78;">📊 Criterios de evaluación</h3>
+<div style="display:grid;grid-template-columns:1fr;gap:10px;">
+<div style="padding:12px;background:#f8f8f8;border-radius:6px;">Sensibilidad etnoeducativa y calidad gráfica <strong style="float:right;">35%</strong></div>
+<div style="padding:12px;background:#f8f8f8;border-radius:6px;">Creatividad y viabilidad del componente sonoro bilingüe <strong style="float:right;">25%</strong></div>
+<div style="padding:12px;background:#f8f8f8;border-radius:6px;">Solidez técnica y coherencia financiera <strong style="float:right;">25%</strong></div>
+<div style="padding:12px;background:#f8f8f8;border-radius:6px;">Experiencia en literatura infantil, interculturalidad o educación <strong style="float:right;">15%</strong></div>
+</div>
+<h3 style="color:#2b7a78;margin-top:30px;">🗓️ Cronograma</h3>
+<ul style="line-height:1.9;color:#555;">
+<li><strong>Apertura:</strong> 20 de noviembre de 2026.</li>
+<li><strong>Preguntas e inquietudes:</strong> hasta el 29 de enero de 2027.</li>
+<li><strong>Cierre de propuestas:</strong> 15 de febrero de 2027, 23:59 (Colombia).</li>
+<li><strong>Evaluación:</strong> del 16 al 26 de febrero de 2027.</li>
+<li><strong>Selección y formalización:</strong> primera semana de marzo de 2027.</li>
+</ul>
+<div style="text-align:center;margin-top:35px;padding-top:25px;border-top:1px solid #eee;">
+<h3 style="color:#2b7a78;">📩 Presentación de propuestas</h3>
+<p style="line-height:1.7;color:#555;">
+   Enviar propuesta conceptual y cotización digital al correo oficial.
+   Indicar en el asunto:<br/>
+<strong>Propuesta Convocatoria Editorial Bilingüe – [Nombre de la Editorial]</strong>
+</p>
+<a href="mailto:info@datapocoapoco.org?subject=Propuesta%20Convocatoria%20Editorial%20Biling%C3%BCe" style="display:inline-block;background:#2b7a78;color:white;padding:13px 28px;
+   text-decoration:none;font-weight:bold;border-radius:6px;margin:8px;">
+   Enviar propuesta editorial ✉️
+  </a>
+<p style="margin-top:15px;color:#777;">
+   Consultas: <a href="mailto:info@datapocoapoco.org">info@datapocoapoco.org</a>
+</p>
+</div>
+</section>
+
+{% if idioma_cod == 'en' %}
+    <section style="max-width: 600px; margin: 40px auto; padding: 20px; font-family: Arial, sans-serif; background: #f9f9f9; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+<h2 style="text-align: center; color: #333; margin-bottom: 20px;">Contact Us</h2>
+<form action="https://formspree.io/f/xykrkzny" method="POST" style="display: flex; flex-direction: column; gap: 15px;">
+<input name="_captcha" type="hidden" value="false"/>
+<input name="_next" type="hidden" value="https://datapocoapoco.org"/>
+<input name="_registry" type="hidden" value="true"/>
+<div>
+<label style="display: block; margin-bottom: 5px; font-weight: bold; color: #555;">Name</label>
+<input name="name" required="" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;" type="text"/>
+</div>
+<div>
+<label style="display: block; margin-bottom: 5px; font-weight: bold; color: #555;">Email Address</label>
+                &lt;<textarea name="message" required="" rows="5" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; resize: vertical;"></textarea>
+</div>
+<button style="background-color: #2b7a78; color: white; padding: 12px; border: none; border-radius: 4px; font-size: 16px; cursor: pointer; font-weight: bold; transition: background 0.3s;" type="submit">
+                Send Message
+            </button>
+</form>
+<hr style="border: 0; border-top: 1px solid #eee; margin: 30px 0;"/>
+<div style="text-align: center; color: #666;">
+<p style="margin-bottom: 5px;">Would you prefer to write to us directly from your email?</p>
+<p style="font-size: 18px; font-weight: bold; margin: 0;">
+                📧 <a href="mailto:info@datapocoapoco.org" style="color: #2b7a78; text-decoration: none;">info@datapocoapoco.org</a>
+</p>
+</div>
+</section>
+    
+{% elif idioma_cod == 'fr' %}
+    <section style="max-width: 600px; margin: 40px auto; padding: 20px; font-family: Arial, sans-serif; background: #f9f9f9; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+<h2 style="text-align: center; color: #333; margin-bottom: 20px;">Contactez-nous</h2>
+<form action="https://formspree.io/f/xykrkzny" method="POST" style="display: flex; flex-direction: column; gap: 15px;">
+<input name="_captcha" type="hidden" value="false"/>
+<div>
+<label style="display: block; margin-bottom: 5px; font-weight: bold; color: #555;">Nom</label>
+<input name="name" required="" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;" type="text"/>
+</div>
+<div>
+<label style="display: block; margin-bottom: 5px; font-weight: bold; color: #555;">Adresse e-mail</label>
+<input name="email" required="" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;" type="email"/>
+</div>
+<div>
+<label style="display: block; margin-bottom: 5px; font-weight: bold; color: #555;">Message</label>
+<textarea name="message" required="" rows="5" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; resize: vertical;"></textarea>
+</div>
+<button style="background-color: #2b7a78; color: white; padding: 12px; border: none; border-radius: 4px; font-size: 16px; cursor: pointer; font-weight: bold; transition: background 0.3s;" type="submit">
+                Envoyer le message
+            </button>
+</form>
+<hr style="border: 0; border-top: 1px solid #eee; margin: 30px 0;"/>
+<div style="text-align: center; color: #666;">
+<p style="margin-bottom: 5px;">Vous préférez nous écrire directement depuis votre messagerie ?</p>
+<p style="font-size: 18px; font-weight: bold; margin: 0;">
+                📧 <a href="mailto:info@datapocoapoco.org" style="color: #2b7a78; text-decoration: none;">info@datapocoapoco.org</a>
+</p>
+</div>
+</section>
+
+{% elif idioma_cod == 'it' %}
+    <section style="max-width: 600px; margin: 40px auto; padding: 20px; font-family: Arial, sans-serif; background: #f9f9f9; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+<h2 style="text-align: center; color: #333; margin-bottom: 20px;">Contattaci</h2>
+<form action="https://formspree.io/f/xykrkzny" method="POST" style="display: flex; flex-direction: column; gap: 15px;">
+<input name="_captcha" type="hidden" value="false"/>
+<div>
+<label style="display: block; margin-bottom: 5px; font-weight: bold; color: #555;">Nome</label>
+<input name="name" required="" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;" type="text"/>
+</div>
+<div>
+<label style="display: block; margin-bottom: 5px; font-weight: bold; color: #555;">Indirizzo e-mail</label>
+<input name="email" required="" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;" type="email"/>
+</div>
+<div>
+<label style="display: block; margin-bottom: 5px; font-weight: bold; color: #555;">Messaggio</label>
+<textarea name="message" required="" rows="5" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; resize: vertical;"></textarea>
+</div>
+<button style="background-color: #2b7a78; color: white; padding: 12px; border: none; border-radius: 4px; font-size: 16px; cursor: pointer; font-weight: bold; transition: background 0.3s;" type="submit">
+                Invia il messaggio
+            </button>
+</form>
+<hr style="border: 0; border-top: 1px solid #eee; margin: 30px 0;"/>
+<div style="text-align: center; color: #666;">
+<p style="margin-bottom: 5px;">Preferisci scriverci direttamente dalla tua e-mail?</p>
+<p style="font-size: 18px; font-weight: bold; margin: 0;">
+                📧 <a href="mailto:info@datapocoapoco.org" style="color: #2b7a78; text-decoration: none;">info@datapocoapoco.org</a>
+</p>
+</div>
+</section>
+
+{% else %}
+    <section id="contacto" style="max-width: 600px; margin: 40px auto; padding: 20px; font-family: Arial, sans-serif; background: #f9f9f9; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+<h2 style="text-align: center; color: #333; margin-bottom: 20px;">Contáctanos</h2>
+<form action="https://formspree.io/f/xykrkzny" method="POST" style="display: flex; flex-direction: column; gap: 15px;">
+<input name="_captcha" type="hidden" value="false"/>
+<div>
+<label style="display: block; margin-bottom: 5px; font-weight: bold; color: #555;">Nombre</label>
+<input name="name" required="" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;" type="text"/>
+</div>
+<div>
+<label style="display: block; margin-bottom: 5px; font-weight: bold; color: #555;">Correo Electrónico</label>
+<input name="email" required="" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box;" type="email"/>
+</div>
+<div>
+<label style="display: block; margin-bottom: 5px; font-weight: bold; color: #555;">Mensaje</label>
+<textarea name="message" required="" rows="5" style="width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; resize: vertical;"></textarea>
+</div>
+<button style="background-color: #2b7a78; color: white; padding: 12px; border: none; border-radius: 4px; font-size: 16px; cursor: pointer; font-weight: bold; transition: background 0.3s;" type="submit">
+                Enviar Mensaje
+            </button>
+</form>
+<hr style="border: 0; border-top: 1px solid #eee; margin: 30px 0;"/>
+<div style="text-align: center; color: #666;">
+<p style="margin-bottom: 5px;">¿Prefieres escribirnos directamente desde tu correo?</p>
+<p style="font-size: 18px; font-weight: bold; margin: 0;">
+                📧 <a href="mailto:info@datapocoapoco.org" style="color: #2b7a78; text-decoration: none;">info@datapocoapoco.org</a>
+</p>
+</div>
+</section>
+{% endif %}

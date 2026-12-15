@@ -333,23 +333,11 @@ footer {
 
   <div class="d-flex flex-wrap justify-content-center align-items-center gap-2 w-100">
 
-    <div class="dropdown">
-      <button class="btn btn-sm btn-outline-primary dropdown-toggle"
-              type="button" data-bs-toggle="dropdown" aria-expanded="false">
+    <div>
+      <a class="btn btn-sm btn-outline-primary"
+         href="{% url 'lenguas' %}" target="_blank" rel="noopener">
         {% if idioma_actual == 'en' %}Languages, cultures and ethnoeducation{% else %}Lenguas, culturas y etnoeducación{% endif %}
-      </button>
-      <ul class="dropdown-menu">
-        <li>
-          <a class="dropdown-item" href="{% url 'lenguas' %}">
-            {% if idioma_actual == 'en' %}Murui language and stories{% else %}Lengua e historias Murui{% endif %}
-          </a>
-        </li>
-        <li>
-          <a class="dropdown-item" href="#publicaciones">
-            {% if idioma_actual == 'en' %}Children's stories{% else %}Cuentos infantiles{% endif %}
-          </a>
-        </li>
-      </ul>
+      </a>
     </div>
 
     <div class="dropdown">
